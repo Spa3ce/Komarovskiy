@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Komarovskiy.Domain.Models
+{
+    public class ResponseData<T>
+    {
+        public T Data { get; set; } = default!;
+        public bool Success { get; set; } = true;
+        public string? ErrorMessage { get; set; }
+    }
+}

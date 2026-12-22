@@ -1,0 +1,48 @@
+﻿@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    @await Component.InvokeAsync("Cart")
+
+    <div class="dropdown ms-4 nav-color">
+        <button class="btn btn-secondary dropdown-toggle"
+                type="button"
+                id="dropdownMenuButton"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+            @User.Identity.Name
+            <img img-action="GetAvatar" img-controller="Avatar"
+                 width="30" height="30" alt="User"
+                 class="rounded-circle" />
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+            <li>
+                <span class="dropdown-item-text">
+                    <img img-action="GetAvatar" img-controller="Avatar"
+                         width="50" height="50" alt="User"
+                         class="rounded-circle" />
+                    @User.Identity.Name
+                </span>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <form id="logoutForm" method="post"
+                      asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      asp-route-returnurl="/">
+                    <button id="logout" type="submit" class="dropdown-item">Logout</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <div class="navbar-nav ms-auto">
+        <a asp-area="Identity"
+           asp-page="/Account/Login"
+           class="nav-item nav-link">Войти</a>
+        <a asp-area="Identity"
+           asp-page="/Account/Register"
+           class="nav-item nav-link">Зарегистрироваться</a>
+    </div>
+}
