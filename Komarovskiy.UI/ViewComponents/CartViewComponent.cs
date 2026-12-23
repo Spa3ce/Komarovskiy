@@ -1,12 +1,14 @@
-﻿    using Microsoft.AspNetCore.Mvc;
+﻿using Komarovskiy.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 
-    namespace Komarovskiy.UI.ViewComponents
+namespace Komarovskiy.UI.ViewComponents
+{
+    public class CartViewComponent : ViewComponent
     {
-        public class CartViewComponent : ViewComponent
+        public IViewComponentResult Invoke()
         {
-            public IViewComponentResult Invoke()
-            {
-                return View();
-            }
+            var cart = HttpContext.Session.Get<Cart>("cart") ?? new Cart();
+            return View(cart);
         }
     }
+}

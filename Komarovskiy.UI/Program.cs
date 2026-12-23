@@ -4,6 +4,13 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Komarovskiy.UI.Services;
+using Serilog;
+using Komarovskiy.UI.Middleware;
+
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .WriteTo.File("logs/log.txt", rollingInterval: RollingInterval.Day)
+    .CreateLogger();
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,6 +53,9 @@ builder.Services.AddHttpClient<IProductService, ApiProductService>(opt =>
 builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(opt =>
     opt.BaseAddress = new Uri("https://localhost:7002/api/categories/"));
 
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -57,6 +67,10 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseRouting();
+
+app.UseSession();
+
+app.UseFileLogger();
 
 app.UseAuthentication();   // обязательно для Identity
 app.UseAuthorization();

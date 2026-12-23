@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Komarovskiy.UI.Models;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Komarovskiy.UI.Models;
+using Serilog;
 
 namespace Komarovskiy.UI.Controllers
 {
@@ -18,6 +19,7 @@ namespace Komarovskiy.UI.Controllers
             ViewData["text"] = "Лабораторная работа №2";
             var data = new SelectList(_listData, "Id", "Name");
             return View(data);
+            
         }
 
         public IActionResult Privacy() => View();
