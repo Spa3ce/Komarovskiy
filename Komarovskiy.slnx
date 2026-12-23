@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Komarovskiy.API/Komarovskiy.API.csproj" Id="33ed7dfb-923a-42c6-8510-6b33577dbf49" />
+  <Project Path="Komarovskiy.Blazor/Komarovskiy.Blazor.csproj" Id="37a8572b-ec59-4b7f-a632-52d59dc17a07" />
   <Project Path="Komarovskiy.Domain/Komarovskiy.Domain.csproj" Id="5a797649-66dd-4161-b732-698a1fb304c6" />
   <Project Path="Komarovskiy.Tests/Komarovskiy.Tests.csproj" Id="79de7d4e-1645-4111-b4c8-62027d37dc2f" />
   <Project Path="Komarovskiy.UI/Komarovskiy.UI.csproj" />
